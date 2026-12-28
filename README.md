@@ -12,6 +12,16 @@
 
 การเผยแพร่ให้ผู้ใช้อื่นอาจต้องดำเนินการตามขั้นตอนตรวจสอบ OAuth ของ Google และนโยบายที่เกี่ยวข้อง การเข้าใช้จากมือถือหรือ production ต้องเป็น HTTPS และ origin ต้องตรงกับที่ตั้งค่าไว้
 
+## Deploy บน GitHub Pages
+
+1. ใน Google Cloud Console เพิ่ม `https://narasin3336.github.io` ใน **Authorized JavaScript origins** ของ OAuth client เดิม โดยไม่ใส่ `/password_mofz` (ถ้าใช้ custom domain ให้เพิ่ม origin ของ domain นั้นแทน)
+2. ใน GitHub repository เปิด **Settings > Secrets and variables > Actions > Variables** แล้วสร้าง repository variable ชื่อ `VITE_GOOGLE_CLIENT_ID` ใส่ OAuth Client ID เดียวกับที่ใช้ใน `.env` ตัว Client ID จะปรากฏในเว็บที่ build แล้ว จึงห้ามใส่ client secret หรือรหัสผ่านในตัวแปรนี้
+3. เปิด **Settings > Pages > Build and deployment** แล้วเลือก Source เป็น **GitHub Actions**
+4. Push โค้ดและ workflow ไปยัง branch `main` จากนั้นตรวจสอบผลที่แท็บ **Actions** หรือเลือก **Deploy to GitHub Pages > Run workflow** เพื่อสั่ง deploy เอง หากเปลี่ยนค่า variable ต้องรัน workflow ใหม่
+5. เมื่อ deploy สำเร็จ เปิด `https://narasin3336.github.io/password_mofz/` และทดสอบเข้าสู่ระบบด้วย Google หาก OAuth อยู่ในโหมด Testing บัญชี Google ที่ใช้ต้องอยู่ใน Test users
+
+Workflow ตั้งค่า base path ให้ตรงกับ GitHub Pages โดยอัตโนมัติ และรัน `npm test` ก่อน build ทั้งนี้ GitHub Pages เปิดเผยไฟล์เว็บที่ deploy ต่อสาธารณะ
+
 ## การใช้งาน
 
 - กดเข้าสู่ระบบด้วย Google และอนุญาตการเข้าถึงไฟล์ที่แอปสร้าง แอปจะค้นหาหรือสร้างไฟล์ `mofz Vault` ใน Google Drive ของบัญชีนั้น ไม่ต้องสร้าง Sheet เอง ใช้บัญชี Google เดิมและ Google Cloud project เดิมเมื่อต้องการเข้าถึงตู้นิรภัยเดิม
