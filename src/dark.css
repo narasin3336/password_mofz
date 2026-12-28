@@ -168,6 +168,10 @@ body {
 @media (max-width: 720px) {
   .auth-form input, .entry-form input, .entry-form textarea,
   .entry-form select, .search input, .filter-wrap select { font-size: 16px; }
+  .toolbar { flex-wrap: wrap; }
+  .search { flex: 1 1 180px; min-width: 0; }
+  .filter-wrap { flex: 1 1 120px; min-width: 0; }
+  .filter-wrap select { width: 100%; min-width: 0; }
   .mobile-lock { min-width: 44px; min-height: 44px; }
   .topbar { height: calc(68px + env(safe-area-inset-top, 0px)); }
   .modal-backdrop {
